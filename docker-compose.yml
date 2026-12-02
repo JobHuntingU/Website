@@ -11,6 +11,13 @@ services:
       - "127.0.0.1:3306:3306" # Securely expose only to VPS localhost for tunneling
     volumes:
       - db_data:/var/lib/mysql
+    # Wait until MySQL is healthy before starting the backend.
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
     networks:
       - jhu-network
 
@@ -42,7 +49,8 @@ services:
     ports:
       - "3001:3001" # For local testing: http://localhost:3001
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - jhu-network
     expose:
