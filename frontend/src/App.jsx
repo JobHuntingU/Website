@@ -16,6 +16,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
 import BrandGuidePage from './pages/BrandGuidePage.jsx';
+import TermsPage from './pages/TermsPage.jsx';
 import { AdminProvider } from './context/AdminContext.jsx';
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
               <Route path="/live" element={<LivePage />} />
               <Route path="/brand-guide" element={<BrandGuidePage />} />
+              <Route path="/terms" element={<TermsPage />} />
               <Route path="/admin/login" element={<LoginPage />} />
               <Route path="/admin" element={<AdminDashboard />} />
               {/* Catch-all route for unknown paths */}
