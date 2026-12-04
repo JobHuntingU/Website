@@ -37,6 +37,9 @@ services:
       - "traefik.http.routers.jhu-frontend.entrypoints=websecure"
       - "traefik.http.routers.jhu-frontend.tls=true"
       - "traefik.http.routers.jhu-frontend.tls.certresolver=letsencrypt"
+      - "traefik.http.middlewares.jhu-hsts.headers.stsSeconds=2592000"
+      - "traefik.http.middlewares.jhu-hsts.headers.contentSecurityPolicy=default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https: wss:; frame-src 'self' https:;"
+      - "traefik.http.routers.jhu-frontend.middlewares=jhu-hsts"
 
   backend:
     build:
