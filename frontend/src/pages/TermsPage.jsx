@@ -152,9 +152,9 @@ const TermsPage = () => {
         />
       </Helmet>
 
-      <section className="relative overflow-hidden bg-slate-900 py-16 text-white sm:py-20">
+      <section className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-slate-900 py-16 text-white sm:py-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-black opacity-80" />
-        <div className="section-container relative z-10 max-w-4xl text-center">
+        <div className="section-container relative z-10 mx-auto w-full max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -163,13 +163,13 @@ const TermsPage = () => {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
               <Scale className="h-6 w-6" />
             </div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
+            <p className="mx-auto mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
               Legal information
             </p>
             <h1 className="mb-4 text-4xl font-extrabold tracking-tight md:text-5xl">
               Terms of Service
             </h1>
-            <p className="text-sm text-white/65">
+            <p className="mx-auto text-sm text-white/65">
               Effective December 2, 2026 · Last updated December 2, 2026
             </p>
           </motion.div>
