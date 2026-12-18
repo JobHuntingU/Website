@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Briefcase, MapPin, Calendar, ArrowRight, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import apiClient from '@/lib/apiClient';
 
@@ -103,39 +102,40 @@ const CareersPage = () => {
           ) : (
             <div className="space-y-6">
               {jobs.map((job) => (
-                <Card key={job.id} className="hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle className="text-2xl mb-2">{job.title}</CardTitle>
-                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <MapPin className="h-4 w-4" /> {job.location}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Briefcase className="h-4 w-4" /> {job.employment_type}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" /> Posted {new Date(job.date_posted).toLocaleDateString()}
-                          </span>
+                <Link
+                  key={job.id}
+                  to={`/careers/${job.id}`}
+                  className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <Card className="group cursor-pointer transition-shadow hover:shadow-md">
+                    <CardHeader>
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <CardTitle className="text-2xl mb-2">{job.title}</CardTitle>
+                          <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <MapPin className="h-4 w-4" /> {job.location}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Briefcase className="h-4 w-4" /> {job.employment_type}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" /> Posted {new Date(job.date_posted).toLocaleDateString()}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                      <Button asChild>
-                        <a href={job.apply_url || "https://airtable.com/applgmrp1xg2aleCP/pag13CsBc8ydwnqJK/form"} target="_blank" rel="noopener noreferrer">
-                          Apply Now
-                        </a>
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-muted-foreground line-clamp-3 mb-4 text-sm md:text-base leading-relaxed">
-                      {stripMarkdown(job.description)}
-                    </div>
-                    <Link to={`/careers/${job.id}`} className="text-primary font-semibold flex items-center gap-1 hover:underline">
-                      Read full description <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </CardContent>
-                </Card>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-muted-foreground line-clamp-3 mb-4 text-sm md:text-base leading-relaxed">
+                        {stripMarkdown(job.description)}
+                      </div>
+                      <span className="text-primary font-semibold flex items-center gap-1 group-hover:underline">
+                        Read full description <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
 
               {jobs.length === 0 && (
