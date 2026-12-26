@@ -3,8 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Briefcase, MapPin, Calendar, ArrowRight, Loader2 } from 'lucide-react';
+import { Briefcase, MapPin, Calendar, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import apiClient from '@/lib/apiClient';
 
 // Helper to strip markdown for clean text previews
@@ -96,8 +97,25 @@ const CareersPage = () => {
           <h2 className="text-3xl font-bold mb-10">Current Openings</h2>
 
           {loading ? (
-            <div className="flex justify-center py-20">
-              <Loader2 className="h-10 w-10 animate-spin text-primary" />
+            <div role="status" aria-live="polite" className="space-y-6">
+              <p className="text-sm text-muted-foreground">Loading current openings...</p>
+              {[0, 1].map((placeholder) => (
+                <Card key={placeholder} aria-hidden="true" className="rounded-xl">
+                  <CardHeader>
+                    <Skeleton className="mb-3 h-7 w-2/3" />
+                    <div className="flex flex-wrap gap-4">
+                      <Skeleton className="h-4 w-24" />
+                      <Skeleton className="h-4 w-28" />
+                      <Skeleton className="h-4 w-32" />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-5/6" />
+                    <Skeleton className="mt-4 h-4 w-40" />
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           ) : (
             <div className="space-y-6">
