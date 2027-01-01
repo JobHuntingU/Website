@@ -18,6 +18,22 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          timeout: 60s
+          command_timeout: 30m
+          script: |
+            cd /home/Website
+            git pull origin main
+            docker compose up --build -d
+            echo "🚀 Deployment Successful!"
+
+      - name: Retry deploy via SSH
+        if: failure()
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          timeout: 60s
           command_timeout: 30m
           script: |
             cd /home/Website
